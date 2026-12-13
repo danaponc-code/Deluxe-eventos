@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel empresarial interactivo para monitorear ventas, inventario y rendimiento de empleados.">
+  <title>Panel Empresarial | Deluxe Eventos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><div><strong>DELUXE</strong><small>EVENTOS</small></div></div>
+      <p class="side-label">MENÚ PRINCIPAL</p>
+      <nav>
+        <a class="nav-link active" href="#resumen" data-view="resumen"><span>▦</span> Resumen</a>
+        <a class="nav-link" href="#ventas" data-view="ventas"><span>↗</span> Ventas</a>
+        <a class="nav-link" href="#inventario" data-view="inventario"><span>▤</span> Inventario</a>
+        <a class="nav-link" href="#empleados" data-view="empleados"><span>♙</span> Empleados</a>
+      </nav>
+      <div class="sidebar-note"><span class="live-dot"></span> Sistema operativo<small>Datos demostrativos</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div><p class="eyebrow">GESTIÓN EMPRESARIAL</p><h1 id="pageTitle">Resumen general</h1></div>
+        <div class="top-actions"><span class="date-label" id="currentDate"></span><div class="avatar">DE</div></div>
+      </header>
+
+      <section class="view active-view" id="view-resumen">
+        <div class="welcome-row"><div><h2>¡Hola! Bienvenido al panel</h2><p>Consulta el estado general de tu negocio.</p></div><span class="period-pill">● Periodo: Diciembre 2026</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Ventas del mes</span><span class="kpi-icon purple">$</span></div><strong>$48,500</strong><small class="positive">▲ 12.5% <em>vs. mes anterior</em></small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Eventos realizados</span><span class="kpi-icon blue">✦</span></div><strong>18</strong><small class="positive">▲ 3 eventos <em>vs. mes anterior</em></small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Productos en inventario</span><span class="kpi-icon orange">▤</span></div><strong id="inventoryTotal">146</strong><small class="warning-text">● 2 productos con stock bajo</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Rendimiento promedio</span><span class="kpi-icon green">◎</span></div><strong>92%</strong><small class="positive">▲ 4% <em>vs. mes anterior</em></small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Comportamiento de ventas</h3><p>Ingresos mensuales simulados</p></div><span class="tag">2026</span></div><div class="chart-wrap"><canvas id="salesChart" aria-label="Gráfica de ventas mensuales"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Resumen de inventario</h3><p>Disponibilidad de productos</p></div></div><div class="stock-summary"><div class="stock-number">146 <small>unidades</small></div><div class="stock-track"><span></span></div><div class="legend-row"><span><i class="dot green-dot"></i> Disponible</span><b>82%</b></div><div class="legend-row"><span><i class="dot orange-dot"></i> Stock bajo</span><b>12%</b></div><div class="legend-row"><span><i class="dot red-dot"></i> Agotado</span><b>6%</b></div><button class="text-button" data-go="inventario">Ver inventario →</button></div></article>
+        </div>
+        <article class="panel performance-panel"><div class="panel-heading"><div><h3>Rendimiento del equipo</h3><p>Indicadores de desempeño por colaborador</p></div><button class="outline-button" data-go="empleados">Ver equipo</button></div><div class="employee-preview"><div class="employee"><div class="person-avatar lavender">AM</div><div class="person-info"><b>Ana Martínez</b><small>Coordinación de eventos</small></div><div class="progress"><span style="width:96%"></span></div><b>96%</b></div><div class="employee"><div class="person-avatar peach">CR</div><div class="person-info"><b>Carlos Ruiz</b><small>Montaje y logística</small></div><div class="progress"><span style="width:91%"></span></div><b>91%</b></div><div class="employee"><div class="person-avatar mint">LG</div><div class="person-info"><b>Laura Gómez</b><small>Atención al cliente</small></div><div class="progress"><span style="width:89%"></span></div><b>89%</b></div></div></article>
+      </section>
+
+      <section class="view" id="view-ventas">
+        <div class="section-intro"><h2>Análisis de ventas</h2><p>Monitorea los ingresos y los servicios con mayor movimiento.</p></div>
+        <div class="kpi-grid two-kpis"><article class="kpi-card"><span>Ingresos acumulados</span><strong>$48,500</strong><small class="positive">▲ 12.5% respecto al periodo anterior</small></article><article class="kpi-card"><span>Ticket promedio</span><strong>$2,694</strong><small>18 servicios registrados</small></article></div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Ventas por mes</h3><p>Pasa el cursor sobre los puntos para consultar los importes.</p></div></div><div class="chart-wrap large-chart"><canvas id="salesDetailChart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Servicios vendidos</h3><p>Registro demostrativo de ventas</p></div><input id="salesSearch" class="search-input" type="search" placeholder="Buscar servicio..." aria-label="Buscar servicio"></div><div class="table-wrap"><table id="salesTable"><thead><tr><th>Servicio</th><th>Ventas</th><th>Ingresos</th><th>Estado</th></tr></thead><tbody><tr><td>Barra de snacks</td><td>7</td><td>$14,000</td><td><span class="status good">Activo</span></td></tr><tr><td>Servicio de sonido</td><td>6</td><td>$21,000</td><td><span class="status good">Activo</span></td></tr><tr><td>Glitter Bar</td><td>3</td><td>$7,500</td><td><span class="status good">Activo</span></td></tr><tr><td>Iluminación</td><td>2</td><td>$6,000</td><td><span class="status good">Activo</span></td></tr></tbody></table></div><p id="searchMessage" class="helper-text" aria-live="polite"></p></article>
+      </section>
+
+      <section class="view" id="view-inventario">
+        <div class="section-intro"><h2>Control de inventario</h2><p>Consulta las existencias y detecta productos que necesitan reposición.</p></div>
+        <div class="inventory-alert" id="inventoryAlert">⚠ Atención: hay productos con existencias bajas. Revisa las cantidades antes del siguiente evento.</div>
+        <article class="panel"><div class="panel-heading"><div><h3>Existencias de productos</h3><p>Haz clic en “Actualizar” para simular una entrada de inventario.</p></div><button class="primary-button" id="updateStock">＋ Actualizar stock</button></div><div class="table-wrap"><table id="inventoryTable"><thead><tr><th>Producto</th><th>Categoría</th><th>Existencias</th><th>Nivel</th></tr></thead><tbody><tr><td>Vasos desechables</td><td>Desechables</td><td class="quantity">60</td><td><span class="status good">Disponible</span></td></tr><tr><td>Servilletas</td><td>Desechables</td><td class="quantity">45</td><td><span class="status good">Disponible</span></td></tr><tr><td>Jarabe para bebidas</td><td>Insumos</td><td class="quantity">8</td><td><span class="status low">Stock bajo</span></td></tr><tr><td>Vasos para esquites</td><td>Desechables</td><td class="quantity">6</td><td><span class="status low">Stock bajo</span></td></tr><tr><td>Decoración LED</td><td>Accesorios</td><td class="quantity">27</td><td><span class="status good">Disponible</span></td></tr></tbody></table></div><p class="helper-text" id="stockMessage" aria-live="polite">Los datos son simulados con fines académicos.</p></article>
+      </section>
+
+      <section class="view" id="view-empleados">
+        <div class="section-intro"><h2>Rendimiento de empleados</h2><p>Indicadores de cumplimiento y productividad del equipo.</p></div>
+        <div class="kpi-grid two-kpis"><article class="kpi-card"><span>Colaboradores registrados</span><strong>3</strong><small>Equipo de trabajo simulado</small></article><article class="kpi-card"><span>Desempeño promedio</span><strong>92%</strong><small class="positive">Resultado general del periodo</small></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Evaluación de desempeño</h3><p>Pasa el cursor sobre cada barra para ver el porcentaje.</p></div></div><div class="chart-wrap large-chart"><canvas id="employeeChart"></canvas></div><div class="table-wrap"><table><thead><tr><th>Empleado</th><th>Área</th><th>Evaluación</th><th>Resultado</th></tr></thead><tbody><tr><td>Ana Martínez</td><td>Coordinación</td><td>96%</td><td><span class="status good">Excelente</span></td></tr><tr><td>Carlos Ruiz</td><td>Logística</td><td>91%</td><td><span class="status good">Muy bueno</span></td></tr><tr><td>Laura Gómez</td><td>Atención al cliente</td><td>89%</td><td><span class="status good">Muy bueno</span></td></tr></tbody></table></div></article>
+      </section>
+      <footer>© 2026 Deluxe Eventos · Panel de control empresarial académico · Información simulada</footer>
+    </main>
+  </div>
+</body>
+</html>
